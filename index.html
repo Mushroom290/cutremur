@@ -511,6 +511,74 @@ html[data-theme="light"] p.body-text b{color:var(--amethyst-3);}
   font-weight:600;
 }
 footer{text-align:center; padding:46px; color:var(--sub); font-size:.9rem; position:relative; z-index:2;}
+
+/* ==========================================================
+   Adaptare pentru telefon.
+   Se încarcă DUPĂ blocul <style> existent și doar adaugă reguli.
+   Pe ecrane mari (>640px) nu schimbă absolut nimic.
+   ========================================================== */
+
+html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+
+/* Ecrane tactile: fără flash gri la atingere, fără întârziere la tap */
+@media (pointer:coarse){
+  button, a{ -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+}
+
+@media (max-width:640px){
+  html{ font-size:100%; scroll-padding-top:96px; }
+  .wrap{ padding:0 18px; }
+  section{ padding:56px 0; }
+  h2{ margin-bottom:18px; }
+
+  /* ---------- navigare: 2 rânduri compacte ---------- */
+  nav{ flex-wrap:wrap; justify-content:flex-start; align-items:center; gap:6px 10px; padding:10px 14px; }
+  .logo{ font-size:1.25rem; margin-right:auto; }
+  .navlinks{ display:contents; }
+  .themebtn{ order:1; width:34px; height:34px; }
+  .pill{ order:2; padding:8px 16px; font-size:.82rem; }
+  nav::after{ content:""; order:3; flex:0 0 100%; height:0; }
+  .navlinks > a:not(.pill),
+  .navlinks > button:not(.themebtn){
+    order:4; flex:1 1 auto; text-align:center; font-size:.85rem; padding:2px 0;
+  }
+
+  /* ---------- hero ---------- */
+  .hero{ padding:20px 18px; }
+  .hero h1{ font-size:clamp(2.6rem,12.5vw,4.6rem); letter-spacing:.02em; gap:10px; }
+  .lede{ font-size:1.08rem; margin-top:24px; }
+
+  /* ---------- puncte de navigare laterale ---------- */
+  .secnav{ right:6px; gap:9px; }
+  .secnav button{ width:9px; height:9px; }
+
+  /* ---------- conținut ---------- */
+  p.body-text{ font-size:1.06rem; line-height:1.7; }
+  .card{ padding:20px; }
+  .card p{ font-size:1rem; }
+  .fact{ grid-template-columns:62px 1fr; gap:14px; padding:20px; }
+  .fact .num{ font-size:1.7rem; }
+  .fact p{ font-size:1rem; }
+  .stage-item{ padding:18px; gap:14px; }
+  .stage-badge{ font-size:1.2rem; padding:3px 11px; }
+  .stage-item p{ font-size:1rem; }
+  .infografic-img{ border-radius:16px; }
+
+  /* ---------- panou echipă ---------- */
+  .modal-panel .box{ padding:28px 22px; }
+  #teamPanel li{ font-size:1.25rem; padding:9px 0; }
+
+  /* ---------- quiz ---------- */
+  .scorebar{ font-size:.95rem; }
+  .qcard{ padding:18px; }
+  .qcard h3{ font-size:1.08rem; }
+  .opt{ padding:12px 14px; font-size:1rem; }
+  .expl.show{ max-height:320px; }
+
+  /* ---------- intro + footer ---------- */
+  .intro-skip{ right:16px; bottom:calc(16px + env(safe-area-inset-bottom,0px)); }
+  footer{ padding:32px 18px; }
+}
 </style>
 </head>
 <body class="intro-lock">
